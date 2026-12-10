@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17c.c-起草官网_在线起草文档平台_17c.c文档协作入口</title>
+<meta name="description" content="17c.c-起草官网是专注在线起草与文档协作的一站式入口，提供模板起草、多人协作、版本存档与合规审阅，让每份文件高效落地。">
+<meta name="keywords" content="17c.c-起草官网,在线起草,文档协作,模板起草,版本管理">
+<meta name="author" content="17c.c-起草官网">
+<meta name="theme-color" content="#1b4f9c">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1b4f9c;
+  --brand-deep:#123a76;
+  --brand-soft:#e8f0fb;
+  --accent:#e07a1f;
+  --accent-soft:#fdf0e2;
+  --ink:#15202e;
+  --ink-2:#3d4b5c;
+  --ink-3:#6b7889;
+  --line:#dbe3ee;
+  --bg:#f6f8fc;
+  --white:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 28px rgba(21,42,76,.08);
+  --shadow-hover:0 16px 40px rgba(21,42,76,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.75;font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+ul{list-style:none}
+.container{width:min(1160px,92vw);margin:0 auto}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4em;
+  padding:.72em 1.5em;border-radius:999px;border:1px solid transparent;
+  font-size:.95rem;font-weight:600;cursor:pointer;transition:.25s ease;
+  font-family:inherit;line-height:1.2;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(27,79,156,.28)}
+.btn-primary:hover{background:var(--brand-deep);text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.5)}
+.btn-ghost:hover{background:#fff;color:var(--brand);text-decoration:none}
+.btn-outline{background:#fff;color:var(--brand);border-color:var(--line)}
+.btn-outline:hover{border-color:var(--brand);background:var(--brand-soft);text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* ===== Header ===== */
+header.site-header{
+  position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.72rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.18rem;color:var(--brand-deep);letter-spacing:.5px}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:34px;height:34px;border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),#3f7fd1);
+  color:#fff;display:grid;place-items:center;font-size:.9rem;font-weight:800;
+}
+nav.main-nav ul{display:flex;gap:.35rem;align-items:center}
+nav.main-nav a{
+  display:block;padding:.5rem .82rem;border-radius:8px;color:var(--ink-2);
+  font-size:.93rem;font-weight:500;transition:.2s;
+}
+nav.main-nav a:hover{background:var(--brand-soft);color:var(--brand);text-decoration:none}
+.nav-actions{display:flex;align-items:center;gap:.6rem}
+.menu-toggle{
+  display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;
+}
+.menu-toggle span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:.25s}
+.menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#123a76 0%,#1b4f9c 52%,#2c6ec4 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(700px 340px at 82% 8%,rgba(224,122,31,.28),transparent 65%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:2.4rem;align-items:center;padding:4.2rem 0 4.6rem}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:600;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+  padding:.35em .9em;border-radius:999px;margin-bottom:1.1rem;letter-spacing:.6px;
+}
+.hero h1{font-size:clamp(1.75rem,4vw,2.7rem);line-height:1.32;font-weight:800;letter-spacing:.5px;margin-bottom:1rem}
+.hero h1 .hl{color:#ffd7a6}
+.hero p.lead{font-size:clamp(.95rem,1.6vw,1.06rem);color:rgba(255,255,255,.88);max-width:34em;margin-bottom:1.7rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.9rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem}
+.hero-stats div strong{display:block;font-size:1.5rem;font-weight:800;color:#ffd7a6;line-height:1.2}
+.hero-stats div span{font-size:.82rem;color:rgba(255,255,255,.75)}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.2)}
+.hero-float{
+  position:absolute;left:-14px;bottom:18px;background:#fff;color:var(--ink);
+  border-radius:12px;padding:.7rem 1rem;box-shadow:var(--shadow);font-size:.82rem;
+  display:flex;align-items:center;gap:.6rem;max-width:82%;
+}
+.hero-float .dot{width:9px;height:9px;border-radius:50%;background:#28a86b;flex:0 0 auto;box-shadow:0 0 0 4px rgba(40,168,107,.16)}
+
+/* ===== Section base ===== */
+section{padding:4.2rem 0}
+.section-head{max-width:760px;margin:0 auto 2.6rem;text-align:center}
+.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:.6rem}
+.section-head h2{font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.4;color:var(--brand-deep);font-weight:800}
+.section-head p{margin-top:.85rem;color:var(--ink-3);font-size:.97rem}
+.bg-white{background:var(--white)}
+
+/* ===== Value cards ===== */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.value-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem 1.6rem;
+  box-shadow:var(--shadow);transition:.3s ease;position:relative;overflow:hidden;
+}
+.value-card::before{content:"";position:absolute;left:0;top:0;height:4px;width:0;background:var(--accent);transition:.35s}
+.value-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#c6d6ec}
+.value-card:hover::before{width:100%}
+.value-icon{
+  width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:1.35rem;
+  background:var(--brand-soft);color:var(--brand);margin-bottom:1rem;
+}
+.value-card h3{font-size:1.08rem;color:var(--brand-deep);margin-bottom:.5rem;font-weight:700}
+.value-card p{font-size:.92rem;color:var(--ink-2)}
+
+/* ===== Features split ===== */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.split-img img{border-radius:18px;box-shadow:var(--shadow);width:100%;object-fit:cover}
+.split h2{font-size:clamp(1.4rem,2.6vw,1.9rem);color:var(--brand-deep);margin-bottom:.9rem;line-height:1.42;font-weight:800}
+.split p{color:var(--ink-2);font-size:.96rem;margin-bottom:1rem}
+.check-list{display:grid;gap:.7rem;margin:1.2rem 0 1.6rem}
+.check-list li{display:flex;gap:.6rem;font-size:.93rem;color:var(--ink-2);align-items:flex-start}
+.check-list li::before{content:"✓";flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-size:.72rem;font-weight:800;display:grid;place-items:center;margin-top:2px}
+.mini-stats{display:flex;flex-wrap:wrap;gap:1.8rem;padding-top:1rem;border-top:1px dashed var(--line)}
+.mini-stats strong{display:block;color:var(--brand);font-size:1.35rem;font-weight:800;line-height:1.2}
+.mini-stats span{font-size:.8rem;color:var(--ink-3)}
+
+/* ===== Templates / filter ===== */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1.2rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.45em 1.05em;font-size:.86rem;font-weight:600;cursor:pointer;transition:.22s;font-family:inherit;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-row{display:flex;justify-content:center;margin-bottom:1.6rem}
+.search-box{position:relative;width:min(460px,100%)}
+.search-box input{
+  width:100%;padding:.78em 1em .78em 2.6em;border:1px solid var(--line);border-radius:999px;
+  font-size:.92rem;font-family:inherit;color:var(--ink);background:#fff;transition:.2s;
+}
+.search-box input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(27,79,156,.12)}
+.search-box .icon{position:absolute;left:1em;top:50%;transform:translateY(-50%);color:var(--ink-3);font-size:.95rem}
+.search-hint{text-align:center;font-size:.83rem;color:var(--ink-3);margin-top:-1rem;margin-bottom:1.4rem;min-height:1.4em}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.tpl-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);transition:.3s ease;display:flex;flex-direction:column;
+}
+.tpl-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+.tpl-card img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:.4s}
+.tpl-card:hover img{transform:scale(1.04)}
+.tpl-body{padding:1.15rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.tpl-tag{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.5px;color:var(--accent);background:var(--accent-soft);padding:.18em .7em;border-radius:999px}
+.tpl-body h3{font-size:1rem;color:var(--brand-deep);font-weight:700}
+.tpl-body p{font-size:.87rem;color:var(--ink-2);flex:1}
+.tpl-meta{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--ink-3);border-top:1px dashed var(--line);padding-top:.7rem;margin-top:.2rem}
+.like-btn{
+  border:none;background:transparent;color:var(--ink-3);font-size:.8rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.3rem;font-family:inherit;transition:.2s;padding:.2em .3em;border-radius:6px;
+}
+.like-btn:hover{color:var(--accent);background:var(--accent-soft)}
+.like-btn.liked{color:var(--accent);font-weight:700}
+.empty-msg{grid-column:1/-1;text-align:center;color:var(--ink-3);padding:2rem;font-size:.95rem;display:none}
+
+/* ===== Workflow ===== */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:step}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem 1.3rem;
+  position:relative;box-shadow:var(--shadow);transition:.3s;
+}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.step .num{
+  counter-increment:step;font-size:1.6rem;font-weight:800;color:var(--brand);opacity:.28;
+  line-height:1;margin-bottom:.6rem;letter-spacing:1px;
+}
+.step h3{font-size:1rem;color:var(--brand-deep);margin-bottom:.45rem}
+.step p{font-size:.87rem;color:var(--ink-2)}
+
+/* ===== Articles ===== */
+.article-list{display:grid;grid-template-columns:1.4fr 1fr;gap:1.6rem}
+.article-main{display:grid;gap:1.1rem}
+.art-item{
+  display:grid;grid-template-columns:150px 1fr;gap:1.1rem;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:.3s;
+}
+.art-item:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.art-item img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.art-text{padding:1rem 1.1rem 1rem 0;display:flex;flex-direction:column;gap:.4rem}
+.art-text .date{font-size:.76rem;color:var(--ink-3);letter-spacing:.5px}
+.art-text h3{font-size:1rem;color:var(--brand-deep);line-height:1.45}
+.art-text p{font-size:.86rem;color:var(--ink-2)}
+.side-panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);height:100%}
+.side-panel h3{font-size:1.05rem;color:var(--brand-deep);margin-bottom:1rem;padding-bottom:.7rem;border-bottom:1px solid var(--line)}
+.faq-item{border-bottom:1px dashed var(--line)}
+.faq-item:last-child{border-bottom:none}
+.faq-q{
+  width:100%;background:none;border:none;text-align:left;font-family:inherit;cursor:pointer;
+  font-size:.92rem;font-weight:600;color:var(--ink);padding:.85rem 0;display:flex;justify-content:space-between;gap:.8rem;align-items:flex-start;transition:.2s;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q .mark{color:var(--brand);font-weight:800;flex:0 0 auto;transition:.25s;font-size:1rem}
+.faq-item.open .faq-q .mark{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a p{font-size:.85rem;color:var(--ink-2);padding:0 0 .9rem}
+
+/* ===== Quote / invite ===== */
+.invite{
+  background:linear-gradient(120deg,#123a76,#1b4f9c 60%,#2c6ec4);color:#fff;border-radius:20px;
+  padding:3rem 2.4rem;display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:center;
+  box-shadow:0 20px 50px rgba(18,58,118,.3);position:relative;overflow:hidden;
+}
+.invite::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(224,122,31,.22);right:-80px;top:-80px}
+.invite h2{font-size:clamp(1.4rem,2.4vw,1.85rem);margin-bottom:.8rem;position:relative;z-index:2}
+.invite p{color:rgba(255,255,255,.86);font-size:.95rem;position:relative;z-index:2;margin-bottom:1.2rem}
+.invite-form{display:flex;gap:.6rem;flex-wrap:wrap;position:relative;z-index:2}
+.invite-form input{
+  flex:1 1 200px;padding:.8em 1.1em;border-radius:999px;border:1px solid rgba(255,255,255,.4);
+  background:rgba(255,255,255,.14);color:#fff;font-family:inherit;font-size:.92rem;
+}
+.invite-form input::placeholder{color:rgba(255,255,255,.7)}
+.invite-form input:focus{outline:none;background:#fff;color:var(--ink);border-color:#fff}
+.form-msg{font-size:.85rem;color:#ffd7a6;margin-top:.7rem;min-height:1.3em;position:relative;z-index:2;font-weight:600}
+
+/* ===== Footer ===== */
+footer.site-footer{background:#0e2748;color:#c9d6e8;padding:3.4rem 0 1.4rem;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.12)}
+.footer-brand .logo{color:#fff;margin-bottom:.8rem}
+.footer-brand p{font-size:.86rem;color:#9db2cd;max-width:26em;line-height:1.85}
+.footer-col h4{font-size:.92rem;color:#fff;margin-bottom:.9rem;font-weight:700;letter-spacing:.5px}
+.footer-col li{margin-bottom:.55rem}
+.footer-col a{color:#9db2cd;font-size:.86rem;transition:.2s}
+.footer-col a:hover{color:#ffd7a6;text-decoration:none}
+.footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;padding-top:1.3rem;font-size:.8rem;color:#7f96b4}
+.footer-bottom a{color:#9db2cd}
+
+/* ===== Back to top + toast ===== */
+#backTop{
+  position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.15rem;cursor:pointer;
+  box-shadow:0 8px 22px rgba(27,79,156,.4);opacity:0;visibility:hidden;transform:translateY(12px);
+  transition:.3s;z-index:70;display:grid;place-items:center;
+}
+#backTop.show{opacity:1;visibility:visible;transform:translateY(0)}
+#backTop:hover{background:var(--brand-deep)}
+#toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);background:#15202e;color:#fff;
+  padding:.7em 1.3em;border-radius:999px;font-size:.87rem;opacity:0;visibility:hidden;
+  transition:.3s;z-index:90;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:86vw;text-align:center;
+}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* ===== Responsive ===== */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem;padding:3rem 0 3.4rem}
+  .hero-visual{order:-1;max-width:560px}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .card-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr;gap:2rem}
+  .article-list{grid-template-columns:1fr}
+  .invite{grid-template-columns:1fr;padding:2.4rem 1.8rem}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  body{font-size:15px}
+  section{padding:3rem 0}
+  nav.main-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 14px 30px rgba(21,42,76,.12);display:none;padding:.6rem 4vw 1rem;
+  }
+  nav.main-nav.open{display:block}
+  nav.main-nav ul{flex-direction:column;align-items:stretch;gap:.15rem}
+  nav.main-nav a{padding:.75rem 1rem;border-radius:8px}
+  .menu-toggle{display:flex}
+  .nav-actions .btn-outline{display:none}
+  .grid-3{grid-template-columns:1fr}
+  .card-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .art-item{grid-template-columns:1fr}
+  .art-item img{aspect-ratio:16/9;height:auto}
+  .art-text{padding:0 1.1rem 1.1rem}
+  .footer-grid{grid-template-columns:1fr;gap:1.6rem}
+  .hero-stats{gap:1.2rem}
+  .hero-float{position:static;margin-top:1rem;max-width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="#top" class="logo" aria-label="17c.c-起草官网首页">
+      <span class="logo-mark" aria-hidden="true">17</span>
+      <span>17c.c-起草官网</span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#value">核心价值</a></li>
+        <li><a href="#feature">起草能力</a></li>
+        <li><a href="#templates">模板中心</a></li>
+        <li><a href="#workflow">使用流程</a></li>
+        <li><a href="#insight">起草洞察</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a href="#invite" class="btn btn-outline">预约体验</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="hero-badge">在线起草 · 文档协作 · 版本存档</span>
+        <h1 id="hero-title">17c.c-起草官网：让每一份文件，从<span class="hl">起草</span>到定稿都清晰可控</h1>
+        <p class="lead">17c.c-起草官网面向团队与个人提供一站式在线起草空间，覆盖模板调用、多人协同、批注审阅与版本归档。无论是常规文书、项目方案，还是合规材料，都能在这里高效成稿。</p>
+        <div class="hero-cta">
+          <a href="#templates" class="btn btn-primary">浏览起草模板</a>
+          <a href="#feature" class="btn btn-ghost">了解起草能力</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>1200+</strong><span>可复用起草模板</span></div>
+          <div><strong>98.6%</strong><span>文件一次通过率</span></div>
+          <div><strong>7×24</strong><span>协作空间在线</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=70" width="900" height="640" alt="团队在17c.c-起草官网进行文档起草与协作讨论的场景" loading="eager">
+        <div class="hero-float">
+          <span class="dot" aria-hidden="true"></span>
+          <span>起草版本 v2.4 已同步 · 3 位协作成员在线</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Value -->
+  <section id="value" aria-labelledby="value-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Core Value</div>
+        <h2 id="value-title">为什么选择 17c.c-起草官网</h2>
+        <p>起草不是简单的打字，而是一次结构化的表达。17c.c-起草官网把模板、协同、审阅与归档放在同一条工作线上，让内容生产更有章法。</p>
+      </div>
+      <div class="grid-3">
+        <article class="value-card">
+          <div class="value-icon" aria-hidden="true">✎</div>
+          <h3>结构化起草引导</h3>
+          <p>内置文书骨架与段落提示，从标题、摘要到条款层级逐项引导，避免遗漏关键要素，让起草过程有据可循、条理清晰。</p>
+        </article>
+        <article class="value-card">
+          <div class="value-icon" aria-hidden="true">⇄</div>
+          <h3>实时多人协作</h3>
+          <p>多个成员可同时进入同一份起草稿，光标位置、修改痕迹与批注实时同步，跨部门沟通不再依赖反复收发附件。</p>
+        </article>
+        <article class="value-card">
+          <div class="value-icon" aria-hidden="true">◷</div>
+          <h3>版本全程可追溯</h3>
+          <p>每次保存自动生成版本快照，支持按时间点对比差异与一键回退，定稿依据清楚可查，历史记录完整留存。</p>
+        </article>
+        <article class="value-card">
+          <div class="value-icon" aria-hidden="true">⚖</div>
+          <h3>合规审阅通道</h3>
+          <p>关键条款可提交审阅流，审阅意见与正文并行显示，确保对外文件在发布前完成必要核对与确认环节。</p>
+        </article>
+        <article class="value-card">
+          <div class="value-icon" aria-hidden="true">▤</div>
+          <h3>模板随业务生长</h3>
+          <p>行业模板持续更新，团队可将常用结构沉淀为专属模板，新成员上手即可按标准格式开始起草工作。</p>
+        </article>
+        <article class="value-card">
+          <div class="value-icon" aria-hidden="true">⤓</div>
+          <h3>安全导出与归档</h3>
+          <p>支持多种常用格式导出，权限粒度细化到章节，离职交接或项目结项时文件资产可完整交接与归档。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature split -->
+  <section id="feature" class="bg-white" aria-labelledby="feature-title">
+    <div class="container split">
+      <div class="split-img">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=70" width="1000" height="700" alt="17c.c-起草官网的起草编辑器界面与团队协作工作台" loading="lazy">
+      </div>
+      <div>
+        <h2 id="feature-title">一套编辑器，覆盖起草全流程</h2>
+        <p>从空白页到定稿，17c.c-起草官网把内容创作拆解为可管理、可协作、可复核的连续动作。起草者关注表达，协作成员关注细节，审阅者关注结论，三条线在同一份文件里自然衔接。</p>
+        <ul class="check-list">
+          <li>智能大纲：依据文档类型生成章节骨架，起草起步不再空白焦虑</li>
+          <li>段落级批注：意见锚定到具体句子，避免沟通错位</li>
+          <li>权限分级：阅读、评论、编辑与审阅四类角色清晰分工</li>
+          <li>批量导出：常用格式一键生成，保留目录与页眉页脚</li>
+        </ul>
+        <div class="mini-stats">
+          <div><strong>4 类</strong><span>角色权限模型</span></div>
+          <div><strong>36 种</strong><span>常用文书结构</span></div>
+          <div><strong>秒级</strong><span>版本差异比对</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Templates -->
+  <section id="templates" aria-labelledby="templates-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Template Center</div>
+        <h2 id="templates-title">起草模板中心</h2>
+        <p>按场景挑选模板，在 17c.c-起草官网一键进入起草状态。标签筛选与关键词检索同时生效，帮助你快速定位需要的结构。</p>
+      </div>
+
+      <div class="filter-bar" id="filterBar" role="group" aria-label="模板分类筛选">
+        <button class="chip active" data-cat="all">全部模板</button>
+        <button class="chip" data-cat="文书">文书起草</button>
+        <button class="chip" data-cat="方案">方案起草</button>
+        <button class="chip" data-cat="合规">合规起草</button>
+        <button class="chip" data-cat="协作">协作起草</button>
+      </div>
+      <div class="search-row">
+        <div class="search-box">
+          <span class="icon" aria-hidden="true">⌕</span>
+          <input type="search" id="tplSearch" placeholder="搜索起草模板，例如：项目方案" aria-label="搜索起草模板">
+        </div>
+      </div>
+      <p class="search-hint" id="searchHint" aria-live="polite"></p>
+
+      <div class="card-grid" id="tplGrid">
+        <article class="tpl-card" data-cat="方案" data-keywords="项目 方案 立项 计划">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=60" width="600" height="338" alt="项目立项方案起草模板封面，桌面上的文件与计划表" loading="lazy">
+          <div class="tpl-body">
+            <span class="tpl-tag">方案起草</span>
+            <h3>项目立项方案起草</h3>
+            <p>覆盖背景、目标、范围、里程碑与资源评估五段结构，适合内部立项与跨部门协同立项使用。</p>
+            <div class="tpl-meta">
+              <span>共 8 章 · 约 2600 字</span>
+              <button class="like-btn" data-count="186" aria-pressed="false">♡ <span>186</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tpl-card" data-cat="文书" data-keywords="通知 公文 函件 正式">
+          <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=60" width="600" height="338" alt="正式通知类公文起草模板，整齐的桌面与文档资料" loading="lazy">
+          <div class="tpl-body">
+            <span class="tpl-tag">文书起草</span>
+            <h3>正式通知与函件起草</h3>
+            <p>包含行文规范、称谓体系与落款格式，起草时自动提示常见要素缺失，减少往返修改。</p>
+            <div class="tpl-meta">
+              <span>共 5 章 · 约 1200 字</span>
+              <button class="like-btn" data-count="243" aria-pressed="false">♡ <span>243</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tpl-card" data-cat="合规" data-keywords="合规 审阅 条款 风险">
+          <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=600&q=60" width="600" height="338" alt="合规条款审阅起草模板，合同文本与批注资料" loading="lazy">
+          <div class="tpl-body">
+            <span class="tpl-tag">合规起草</span>
+            <h3>条款合规审阅起草</h3>
+            <p>按风险等级标注关键条款，审阅意见与正文并列展示，适合对外协议发布前的核对环节。</p>
+            <div class="tpl-meta">
+              <span>共 11 条 · 约 3100 字</span>
+              <button class="like-btn" data-count="157" aria-pressed="false">♡ <span>157</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tpl-card" data-cat="协作" data-keywords="会议 纪要 复盘 协作">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=60" width="600" height="338" alt="会议纪要与复盘起草模板，团队围坐讨论记录场景" loading="lazy">
+          <div class="tpl-body">
+            <span class="tpl-tag">协作起草</span>
+            <h3>会议纪要与复盘起草</h3>
+            <p>议题、结论、待办与责任人四栏联动，会议结束后由多人同时补全，纪要成型速度明显提升。</p>
+            <div class="tpl-meta">
+              <span>共 6 段 · 约 1600 字</span>
+              <button class="like-btn" data-count="301" aria-pressed="false">♡ <span>301</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tpl-card" data-cat="方案" data-keywords="品牌 推广 营销 策划">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=60" width="600" height="338" alt="品牌推广策划方案起草模板，团队在白板前讨论创意" loading="lazy">
+          <div class="tpl-body">
+            <span class="tpl-tag">方案起草</span>
+            <h3>品牌推广策划起草</h3>
+            <p>从人群洞察到传播节奏，结构内嵌示例字段，帮助起草者快速搭出可讨论的完整框架。</p>
+            <div class="tpl-meta">
+              <span>共 9 章 · 约 2900 字</span>
+              <button class="like-btn" data-count="214" aria-pressed="false">♡ <span>214</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tpl-card" data-cat="合规" data-keywords="数据 隐私 说明 合规">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=60" width="600" height="338" alt="数据说明与隐私条款起草模板，数据图表与分析界面" loading="lazy">
+          <div class="tpl-body">
+            <span class="tpl-tag">合规起草</span>
+            <h3>数据说明与隐私条款起草</h3>
+            <p>条款分段可视化，标注采集范围、使用目的与保存周期，起草完成后可直接进入审阅通道。</p>
+            <div class="tpl-meta">
+              <span>共 7 条 · 约 1800 字</span>
+              <button class="like-btn" data-count="132" aria-pressed="false">♡ <span>132</span></button>
+            </div>
+          </div>
+        </article>
+
+        <p class="empty-msg" id="emptyMsg">未找到匹配的起草模板，试试更换关键词或切换分类。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow -->
+  <section id="workflow" class="bg-white" aria-labelledby="workflow-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Workflow</div>
+        <h2 id="workflow-title">在 17c.c-起草官网完成一次起草</h2>
+        <p>四步完成从构思到归档，每一步都有明确产出，团队成员对进度一目了然。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="num">01</div>
+          <h3>选择或新建起草稿</h3>
+          <p>从模板中心挑选合适结构，或直接新建空白稿并套用团队规范，确定文档类型与权限范围。</p>
+        </article>
+        <article class="step">
+          <div class="num">02</div>
+          <h3>协作填充内容</h3>
+          <p>邀请协作成员进入同一份起草稿，按章节分工填写，批注与待办在段落旁同步呈现。</p>
+        </article>
+        <article class="step">
+          <div class="num">03</div>
+          <h3>审阅与意见收敛</h3>
+          <p>审阅者逐条确认关键条款，起草者根据意见修改，版本差异清晰标注，避免误改与漏改。</p>
+        </article>
+        <article class="step">
+          <div class="num">04</div>
+          <h3>定稿导出与归档</h3>
+          <p>确认终稿后一键导出，同时将版本记录归档保存，后续追溯与复用时可直接调取。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Insight / articles + FAQ -->
+  <section id="insight" aria-labelledby="insight-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Insights</div>
+        <h2 id="insight-title">起草洞察与常见问题</h2>
+        <p>关于文档起草的方法、协作习惯与版本管理，这里整理了一些值得参考的实践与解答。</p>
+      </div>
+
+      <div class="article-list">
+        <div class="article-main">
+          <article class="art-item">
+            <img src="https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?auto=format&fit=crop&w=400&q=60" width="400" height="300" alt="起草前的结构规划笔记与大纲整理场景" loading="lazy">
+            <div class="art-text">
+              <span class="date">2026-11-18 · 起草方法</span>
+              <h3>起草前先搭骨架：三段式大纲的实用写法</h3>
+              <p>很多起草稿之所以反复修改，是因为结构未定就急于铺陈细节。先在 17c.c-起草官网建立三段式大纲，把结论、依据与行动项分开，能让协作成员快速对齐思路。</p>
+            </div>
+          </article>
+          <article class="art-item">
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=400&q=60" width="400" height="300" alt="多人协作起草文档时的沟通与批注场景" loading="lazy">
+            <div class="art-text">
+              <span class="date">2026-11-06 · 协作实践</span>
+              <h3>批注不跑偏：把意见锚定到具体段落</h3>
+              <p>协作起草中，泛泛而谈的意见最容易造成理解偏差。使用段落级批注与责任人指派，让每条意见都有明确落点，讨论结束即可逐条关闭。</p>
+            </div>
+          </article>
+          <article class="art-item">
+            <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=400&q=60" width="400" height="300" alt="版本管理与文档归档的电脑操作界面" loading="lazy">
+            <div class="art-text">
+              <span class="date">2026-10-27 · 版本管理</span>
+              <h3>定稿之后：版本归档的三个必要动作</h3>
+              <p>导出并不是终点。标注终稿版本号、记录审阅结论、明确后续责任人，这三个动作能让文件资产在半年后依然可被准确理解与复用。</p>
+            </div>
+          </article>
+        </div>
+
+        <aside class="side-panel" id="faq" aria-labelledby="faq-title">
+          <h3 id="faq-title">起草常见问题</h3>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">17c.c-起草官网适合哪些起草场景？<span class="mark" aria-hidden="true">+</span></button>
+            <div class="faq-a"><p>适用于通知函件、项目方案、会议纪要、合规条款等常见文书起草，也支持团队沉淀专属模板，用于周期性文档生产。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">协作成员可以同时编辑同一份稿吗？<span class="mark" aria-hidden="true">+</span></button>
+            <div class="faq-a"><p>可以。多人同时进入同一份起草稿时，光标与修改痕迹实时同步，并按角色区分阅读、评论、编辑与审阅权限。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">误改内容如何恢复？<span class="mark" aria-hidden="true">+</span></button>
+            <div class="faq-a"><p>每次保存都会生成版本快照，可在版本列表中比对差异并回退到任意历史节点，恢复动作本身也会记录在案。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">导出的文件会保留结构吗？<span class="mark" aria-hidden="true">+</span></button>
+            <div class="faq-a"><p>导出时会保留目录层级、标题样式与页眉页脚，便于直接进入线下流转或归档流程。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">如何提交起草体验申请？<span class="mark" aria-hidden="true">+</span></button>
+            <div class="faq-a"><p>在页面下方的预约区域填写常用邮箱即可提交，我们会按提交顺序安排体验名额并发送通知。</p></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Invite -->
+  <section id="invite" aria-labelledby="invite-title">
+    <div class="container">
+      <div class="invite">
+        <div>
+          <h2 id="invite-title">现在开始，用 17c.c-起草官网起草下一份文件</h2>
+          <p>留下常用邮箱，获取起草模板更新提醒与协作功能体验名额。我们会在每个工作周期统一发送通知，不打扰日常使用。</p>
+        </div>
+        <div>
+          <form class="invite-form" id="inviteForm" novalidate>
+            <input type="email" id="inviteEmail" placeholder="请输入常用邮箱" aria-label="预约邮箱" required>
+            <button type="submit" class="btn btn-primary">提交预约</button>
+          </form>
+          <p class="form-msg" id="formMsg" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="logo"><span class="logo-mark" aria-hidden="true">17</span><span>17c.c-起草官网</span></a>
+        <p>17c.c-起草官网专注在线起草与文档协作，提供模板起草、多人协同、版本存档与合规审阅能力，帮助团队把想法稳定地落成文件。</p>
+      </div>
+      <div class="footer-col">
+        <h4>起草能力</h4>
+        <ul>
+          <li><a href="#feature">结构化编辑器</a></li>
+          <li><a href="#feature">段落级批注</a></li>
+          <li><a href="#feature">版本差异比对</a></li>
+          <li><a href="#feature">权限分级管理</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>模板中心</h4>
+        <ul>
+          <li><a href="#templates">文书起草模板</a></li>
+          <li><a href="#templates">方案起草模板</a></li>
+          <li><a href="#templates">合规起草模板</a></li>
+          <li><a href="#templates">协作起草模板</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>了解我们</h4>
+        <ul>
+          <li><a href="#value">核心价值</a></li>
+          <li><a href="#workflow">使用流程</a></li>
+          <li><a href="#insight">起草洞察</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 17c.c-起草官网 · 在线起草与文档协作</span>
+      <span>内容与数据仅用于产品展示说明</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Mobile nav ---------- */
+  var menuToggle = document.getElementById('menuToggle');
+  var mainNav = document.getElementById('mainNav');
+  menuToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+      menuToggle.setAttribute('aria-label','展开导航菜单');
+    }
+  });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- Template filter + search ---------- */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.tpl-card');
+  var searchInput = document.getElementById('tplSearch');
+  var searchHint = document.getElementById('searchHint');
+  var emptyMsg = document.getElementById('emptyMsg');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = (activeCat === 'all') || card.dataset.cat === activeCat;
+      var text = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+      var qOk = !q || text.indexOf(q) !== -1;
+      var show = catOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyMsg.style.display = visible === 0 ? 'block' : 'none';
+    if(q){
+      searchHint.textContent = visible > 0 ? '已按“' + searchInput.value.trim() + '”筛选出 ' + visible + ' 个起草模板' : '未匹配到“' + searchInput.value.trim() + '”，换一个关键词试试';
+    } else {
+      searchHint.textContent = '';
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeCat = chip.dataset.cat;
+      applyFilter();
+    });
+  });
+
+  var searchTimer = null;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilter, 120);
+  });
+
+  /* ---------- Like buttons ---------- */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var liked = btn.classList.toggle('liked');
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.dataset.count, 10);
+      var num = liked ? base + 1 : base;
+      span.textContent = num;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      btn.firstChild.textContent = liked ? '♥ ' : '♡ ';
+      if(liked){ showToast('已收藏该起草模板'); }
+    });
+  });
+
+  /* ---------- FAQ ---------- */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+        other.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* ---------- Invite form ---------- */
+  var inviteForm = document.getElementById('inviteForm');
+  var inviteEmail = document.getElementById('inviteEmail');
+  var formMsg = document.getElementById('formMsg');
+  var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  inviteForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = inviteEmail.value.trim();
+    if(!emailRe.test(val)){
+      formMsg.textContent = '请输入有效的邮箱地址。';
+      inviteEmail.focus();
+      return;
+    }
+    formMsg.textContent = '预约已提交，将发送通知至 ' + val;
+    showToast('预约提交成功');
+    inviteEmail.value = '';
+  });
+
+  /* ---------- Back to top ---------- */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ backTop.classList.add('show'); }
+    else { backTop.classList.remove('show'); }
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "17c.c-起草官网",
+  "alternateName": "17c.c在线起草",
+  "url": "https://www.17c.c",
+  "description": "17c.c-起草官网是专注在线起草与文档协作的一站式入口，提供模板起草、多人协作、版本存档与合规审阅。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "17c.c-起草官网",
+    "description": "在线起草与文档协作服务提供方，覆盖模板起草、实时协作、版本管理与合规审阅。"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.17c.c/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+</body>
+          </html>
